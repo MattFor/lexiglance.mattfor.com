@@ -1,0 +1,6 @@
+*.md
+google*.html
+src/*.html
+src/pages
+src/words
+site/**/*.html

@@ -1,0 +1,37 @@
+# Lexiglance
+
+> Free, open-source system-wide popup dictionary for Windows, Linux and macOS, built by MattFor under the MIT licence.
+
+Lexiglance shows definitions, readings and word forms for the word under the pointer in any program, game, film, PDF or web page. It supports Japanese, Korean, Russian, Ukrainian, Greek, German and Polish out of the box, with custom languages added in settings. Dictionaries, optical character recognition and offline sentence translation run locally on the computer. It uses Yomitan dictionaries, plays word audio, creates Anki flashcards and has an interface in 63 languages.
+
+## Pages
+
+- [Home](https://lexiglance.mattfor.com/): interactive seven-language demo, screen recordings, flashcard workflow and downloads.
+- [Anti-cheat](https://lexiglance.mattfor.com/anti-cheat/): how Lexiglance reads games on Windows, Linux and macOS without touching memory, files or input.
+- [Privacy](https://lexiglance.mattfor.com/privacy/): every case in which Lexiglance goes online, what it sends and what stays on the computer.
+- [Safe download](https://lexiglance.mattfor.com/safety/): Windows and macOS first-run warnings, release attestation verification and vulnerability reporting.
+
+## Downloads and packages
+
+- [Latest release](https://github.com/MattFor/lexiglance/releases/latest): all builds (`.exe`, portable `.zip`, `.AppImage`, `.deb`, `.rpm`, `.tar.gz`, `.dmg`) and `SHA256SUMS`.
+- [Windows setup](https://github.com/MattFor/lexiglance/releases/latest/download/lexiglance-windows-setup.exe): Windows 10 (1809) or later.
+- [Linux AppImage](https://github.com/MattFor/lexiglance/releases/latest/download/Lexiglance-x86_64.AppImage): X11, Hyprland, GNOME and KDE Plasma.
+- [macOS disk image](https://github.com/MattFor/lexiglance/releases/latest/download/Lexiglance-macos.dmg): macOS 13.3 or later, Apple silicon and Intel.
+- [AppImageHub](https://appimage.github.io/Lexiglance/): AppImage catalogue entry.
+
+## Documentation
+
+- [Install guide](https://github.com/MattFor/lexiglance/blob/master/docs/install.md): packages, platform setup and third-party licences.
+- [User guide](https://github.com/MattFor/lexiglance/blob/master/docs/usage.md): triggers, scanning, audio and Anki setup.
+- [Languages](https://github.com/MattFor/lexiglance/blob/master/docs/languages.md): built-in languages and how to add or share a language file.
+- [Translation](https://github.com/MattFor/lexiglance/blob/master/docs/translation.md): local offline sentence translation models and server option.
+- [OCR models](https://github.com/MattFor/lexiglance/blob/master/docs/models.md): screen text recognition models.
+- [Anti-cheat reference](https://github.com/MattFor/lexiglance/blob/master/docs/anticheat.md): system calls used on each operating system.
+
+## Source
+
+- [GitHub](https://github.com/MattFor/lexiglance): main source repository (MIT licence).
+- [Codeberg](https://codeberg.org/MattFor/lexiglance): mirror repository.
+- [Changelog](https://github.com/MattFor/lexiglance/blob/master/CHANGELOG.md): release history.
+- [Issues](https://github.com/MattFor/lexiglance/issues): bug reports and feature requests.
+- [Security policy](https://github.com/MattFor/lexiglance/blob/master/SECURITY.md): private vulnerability reporting.

@@ -6,9 +6,10 @@ import html
 import json
 import pathlib
 import re
+import subprocess
 
 HERE = pathlib.Path(__file__).resolve().parent
-REPO = HERE.parent.parent
+REPO = HERE.parent
 SITE = REPO / "site"
 HOME = "https://lexiglance.mattfor.com"
 
@@ -66,19 +67,25 @@ TEXTS = {
 }
 
 LEARNERS = "learners of Japanese, Korean, Russian, Ukrainian, Greek, German and Polish"
-# file, path, title, description, title and description for a shared link
+SHARE_IMAGE = HOME + "/img/share.png"
+SHARE_ALT = "Lexiglance popup showing the reading and English definition of a highlighted Japanese phrase over text from I Am a Cat"
+ROBOTS_INDEX = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+
+# file, path, crumb, title, description, title and description for a shared link
 PAGES = [
 	(
 		"index",
 		"/",
-		"Lexiglance: system-wide popup dictionary for films, games and web pages",
-		f"Free system-wide popup dictionary for {LEARNERS}. Shows what the word under the pointer means in any program on Windows, Linux and macOS.",
+		"Lexiglance",
+		"Lexiglance: system-wide popup dictionary for films, games and the web",
+		f"Free system-wide popup dictionary for {LEARNERS}. Shows what words under the pointer mean in any program on Windows, Linux and macOS.",
 		"Lexiglance",
 		f"System-wide popup dictionary for Linux, Windows and macOS. For {LEARNERS}.",
 	),
 	(
 		"anti-cheat",
 		"/anti-cheat/",
+		"Anti-cheat",
 		"Lexiglance and anti-cheat systems",
 		"How Lexiglance reads games on Windows, Linux and macOS without touching their memory, files or input, and how to keep it out of a game.",
 		None,
@@ -87,6 +94,7 @@ PAGES = [
 	(
 		"privacy",
 		"/privacy/",
+		"Privacy",
 		"Privacy of Lexiglance",
 		"Every case in which Lexiglance goes online, what it sends, how to turn it off, and what stays on the computer.",
 		None,
@@ -95,6 +103,7 @@ PAGES = [
 	(
 		"safety",
 		"/safety/",
+		"Safe download",
 		"Safe download of Lexiglance",
 		"Why Windows and macOS show a warning, how to open Lexiglance, and how to check a downloaded file.",
 		None,
@@ -102,19 +111,140 @@ PAGES = [
 	),
 ]
 
-APP = {
-	"@context": "https://schema.org",
-	"@type": "SoftwareApplication",
+AUTHOR = {
+	"@type": "Person",
+	"@id": "https://mattfor.com/#person",
+	"name": "MattFor",
+	"url": "https://mattfor.com/",
+}
+
+WEBSITE = {
+	"@type": "WebSite",
+	"@id": HOME + "/#website",
 	"name": "Lexiglance",
 	"url": HOME + "/",
-	"description": "System-wide popup dictionary for Linux, Windows and macOS.",
+	"description": "Website of Lexiglance, a free system-wide popup dictionary for Windows, Linux and macOS.",
+	"inLanguage": "en",
+	"author": AUTHOR,
+}
+
+APP = {
+	"@type": "SoftwareApplication",
+	"@id": HOME + "/#software",
+	"name": "Lexiglance",
+	"url": HOME + "/",
+	"description": "Free system-wide popup dictionary for Linux, Windows and macOS.",
 	"applicationCategory": "EducationalApplication",
 	"operatingSystem": "Windows, Linux, macOS",
+	"isAccessibleForFree": True,
 	"offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
 	"license": "https://opensource.org/license/mit",
 	"downloadUrl": "https://github.com/MattFor/lexiglance/releases/latest",
-	"image": HOME + "/img/share.png",
+	"codeRepository": "https://github.com/MattFor/lexiglance",
+	"sameAs": [
+		"https://github.com/MattFor/lexiglance",
+		"https://codeberg.org/MattFor/lexiglance",
+	],
+	"image": SHARE_IMAGE,
+	"author": AUTHOR,
 }
+
+COMMON_SOURCES = (
+	"src/build.py",
+	"src/layout.html",
+	"src/credits.html",
+	"src/symbol-reversed.svg",
+	"src/icons",
+	"site/img/lexiglance.svg",
+)
+
+
+def page_sources(name):
+	sources = [*COMMON_SOURCES, f"src/pages/{name}.html"]
+	if name == "index":
+		sources.extend(["src/clips.json", "src/words"])
+	return sources
+
+
+def lastmod(files):
+	today = datetime.date.today().isoformat()
+	try:
+		dirty = subprocess.run(
+			["git", "status", "--porcelain", "--", *files],
+			cwd=REPO,
+			capture_output=True,
+			text=True,
+			check=True,
+		).stdout.strip()
+		if dirty:
+			return today
+		date = subprocess.run(
+			["git", "log", "-1", "--format=%cs", "--", *files],
+			cwd=REPO,
+			capture_output=True,
+			text=True,
+			check=True,
+		).stdout.strip()
+	except (OSError, subprocess.CalledProcessError):
+		return today
+	return date or today
+
+
+def json_ld(name, path, crumb, title, description):
+	if name == "index":
+		graph = [WEBSITE, APP]
+	else:
+		graph = [
+			WEBSITE,
+			{
+				"@type": "TechArticle",
+				"name": title,
+				"headline": title,
+				"url": HOME + path,
+				"description": description,
+				"image": SHARE_IMAGE,
+				"inLanguage": "en",
+				"author": AUTHOR,
+				"isPartOf": {"@id": HOME + "/#website"},
+				"about": {
+					"@type": "SoftwareApplication",
+					"@id": HOME + "/#software",
+					"name": "Lexiglance",
+					"url": HOME + "/",
+				},
+			},
+			{
+				"@type": "BreadcrumbList",
+				"itemListElement": [
+					{"@type": "ListItem", "position": 1, "name": "Lexiglance", "item": HOME + "/"},
+					{"@type": "ListItem", "position": 2, "name": crumb, "item": HOME + path},
+				],
+			},
+		]
+	return (
+		'<script type="application/ld+json">'
+		+ json.dumps({"@context": "https://schema.org", "@graph": graph})
+		+ "</script>\n"
+	)
+
+
+def page_meta(path, description, og_title, og_description):
+	url = HOME + path
+	return (
+		f'<meta name="description" content="{html.escape(description)}">\n'
+		f'<link rel="canonical" href="{url}">\n'
+		'<meta name="google-site-verification" content="8NLHDNYJupOmxmyN_N81VAHAVTRzv3Ou4KG667oWMcI">\n'
+		'<meta property="og:type" content="website">\n'
+		'<meta property="og:site_name" content="Lexiglance">\n'
+		f'<meta property="og:title" content="{html.escape(og_title)}">\n'
+		f'<meta property="og:description" content="{html.escape(og_description)}">\n'
+		f'<meta property="og:image" content="{SHARE_IMAGE}">\n'
+		'<meta property="og:image:width" content="1200">\n'
+		'<meta property="og:image:height" content="630">\n'
+		f'<meta property="og:image:alt" content="{html.escape(SHARE_ALT)}">\n'
+		f'<meta property="og:url" content="{url}">\n'
+		'<meta name="twitter:card" content="summary_large_image">\n'
+	)
 
 
 def spoken(word):
@@ -166,9 +296,7 @@ def logo():
 
 
 def eye():
-	lids = re.findall(r'<path fill="#F5F1E8" d="(M[^"]+)"', (REPO / "docs/brand/svg/symbol-reversed.svg").read_text())[
-		:2
-	]
+	lids = re.findall(r'<path fill="#F5F1E8" d="(M[^"]+)"', (HERE / "symbol-reversed.svg").read_text())[:2]
 	return (
 		'<svg viewBox="17 55 222 146" fill="currentColor">' + "".join(f'<path d="{lid}"/>' for lid in lids) + "</svg>"
 	)
@@ -201,32 +329,44 @@ def main():
 		"apple": icon("apple"),
 		"credits": (HERE / "credits.html").read_text().strip(),
 	}
-	for name, path, title, description, shared, shared_text in PAGES:
+	layout = (HERE / "layout.html").read_text()
+
+	def render(body, values):
+		text = layout.replace("{{main}}", body)
+		for key, value in {**parts, **values}.items():
+			text = text.replace("{{" + key + "}}", value)
+		assert "{{" not in text, re.findall(r"\{\{.*?\}\}", text)
+		return text
+
+	urls = []
+	for name, path, crumb, title, description, shared, shared_text in PAGES:
 		body = (HERE / "pages" / f"{name}.html").read_text().rstrip()
 		if name != "index":
 			body = re.sub(r"(<thead>.*?</thead>)(.*?</table>)", labelled, body, flags=re.DOTALL)
-		head = '<script type="application/ld+json">' + json.dumps(APP) + "</script>\n" if name == "index" else ""
-		text = (HERE / "layout.html").read_text().replace("{{main}}", body)
-		for key, value in {
-			**parts,
-			"title": title,
-			"description": description,
-			"path": path,
-			"og": shared or title,
-			"ogd": shared_text or description,
-			"head": head,
-		}.items():
-			text = text.replace("{{" + key + "}}", value)
+		modified = lastmod(page_sources(name))
+		text = render(
+			body,
+			{
+				"title": title,
+				"robots": ROBOTS_INDEX,
+				"meta": page_meta(path, description, shared or title, shared_text or description),
+				"head": json_ld(name, path, crumb, title, description),
+			},
+		)
 		if path != "/":
 			text = text.replace(f'    <a href="{path}">', f'    <a href="{path}" aria-current="page">', 1)
-		assert "{{" not in text, re.findall(r"\{\{.*?\}\}", text)
 		out = SITE / path.strip("/") / "index.html"
 		out.parent.mkdir(exist_ok=True)
 		out.write_text(text)
-	today = datetime.date.today().isoformat()
-	urls = "".join(f"  <url><loc>{HOME}{page[1]}</loc><lastmod>{today}</lastmod></url>\n" for page in PAGES)
+		urls.append(f"  <url><loc>{HOME}{path}</loc><lastmod>{modified}</lastmod></url>\n")
+
+	not_found = render(
+		(HERE / "pages" / "404.html").read_text().rstrip(),
+		{"title": "Page not found: Lexiglance", "robots": "noindex", "meta": "", "head": ""},
+	)
+	(SITE / "404.html").write_text(not_found)
 	(SITE / "sitemap.xml").write_text(
-		f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
+		f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{"".join(urls)}</urlset>\n'
 	)
 
 
