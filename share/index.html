@@ -1,0 +1,236 @@
+<!doctype html>
+<!-- The link preview site/img/share.gif is a recording of this page. The words and popups are those of the start page. -->
+<html lang="en">
+    <meta charset="utf-8" />
+    <title>Link preview</title>
+    <style>
+        @font-face {
+            font-family: Lexend;
+            src: url('../site/font/lexend.woff2');
+            font-weight: 100 900;
+        }
+        @font-face {
+            font-family: Commissioner;
+            src: url('../site/font/commissioner.woff2');
+            font-weight: 400 700;
+        }
+        @font-face {
+            font-family: Sample;
+            src: url('../site/font/noto-serif.woff2');
+        }
+        @font-face {
+            font-family: 'Sample ja';
+            src: url('../site/font/noto-serif-ja.woff2');
+        }
+        @font-face {
+            font-family: 'Sample ko';
+            src: url('../site/font/noto-serif-ko.woff2');
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+        }
+        body {
+            position: relative;
+            width: 1200px;
+            height: 630px;
+            overflow: hidden;
+            background: #1e2230;
+            color: #f1ede4;
+            font-family: Commissioner;
+        }
+        h1 {
+            position: absolute;
+            top: 32px;
+            left: 60px;
+            font: 500 52px/1.25 Lexend;
+        }
+        .logo {
+            position: absolute;
+            top: 25px;
+            right: 60px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font: 600 31px Lexend;
+        }
+        nav {
+            position: absolute;
+            top: 121px;
+            left: 60px;
+            right: 60px;
+            display: flex;
+            gap: 38px;
+            border-top: 2px solid #3c4356;
+            color: #a5abba;
+            font-size: 25px;
+            line-height: 1.3;
+        }
+        nav span {
+            position: relative;
+            padding-top: 14px;
+        }
+        nav .on {
+            color: #f1ede4;
+        }
+        nav .on::before {
+            position: absolute;
+            top: -2px;
+            right: 0;
+            left: 0;
+            height: 4px;
+            background: #f5a524;
+            content: '';
+        }
+        blockquote {
+            position: absolute;
+            top: 206px;
+            left: 60px;
+            width: 590px;
+            font: 41px/1.62 Sample;
+        }
+        blockquote:lang(ja) {
+            font: 52px/1.6 'Sample ja';
+        }
+        blockquote:lang(ko) {
+            font: 43px/1.66 'Sample ko';
+            word-break: keep-all;
+        }
+        blockquote:lang(pl) {
+            font-size: 37px;
+        }
+        blockquote:lang(de) {
+            font-size: 35px;
+        }
+        b {
+            box-shadow: inset 0 -2px #5b6379;
+            font-weight: inherit;
+        }
+        b.on {
+            background: #f5a524;
+            box-shadow: none;
+            color: #14171f;
+        }
+        cite {
+            position: absolute;
+            bottom: 36px;
+            left: 60px;
+            color: #a5abba;
+            font-size: 22px;
+            font-style: normal;
+        }
+        #popup {
+            position: absolute;
+            top: 206px;
+            left: 660px;
+            width: 480px;
+        }
+        #pointer {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+    </style>
+    <h1>System-wide popup dictionary</h1>
+    <div class="logo">
+        <svg width="66" height="66" viewBox="44 44 168 168">
+            <g transform="translate(128 126) scale(0.78) translate(-128 -128)">
+                <path
+                    fill="#F5F1E8"
+                    d="M26,176 L26,115.513 L28.608,111.863 Q45.346,88.429 71.581,75.872 Q96.385,64 125,64 Q153.43,64 179.599,75.724 Q207.016,88.006 226.63,110.889 Q230.404,115.292 229.959,121.074 Q229.514,126.856 225.111,130.63 Q220.708,134.404 214.926,133.959 Q209.144,133.514 205.37,129.111 Q189.841,110.994 168.151,101.276 Q147.445,92 125,92 Q102.74,92 83.669,101.128 Q65.932,109.618 54,124.672 L54,176 Q54,181.799 49.899,185.899 Q45.799,190 40,190 Q34.201,190 30.101,185.899 Q26,181.799 26,176 Z"
+                />
+                <path
+                    fill="#F5F1E8"
+                    d="M230,80 L230,140.487 L227.392,144.137 Q210.654,167.571 184.419,180.128 Q159.615,192 131,192 Q102.57,192 76.401,180.276 Q48.984,167.994 29.37,145.111 Q25.596,140.708 26.041,134.926 Q26.486,129.144 30.889,125.37 Q35.292,121.596 41.074,122.041 Q46.856,122.486 50.63,126.889 Q66.159,145.006 87.849,154.724 Q108.555,164 131,164 Q153.26,164 172.331,154.872 Q190.068,146.382 202,131.328 L202,80 Q202,74.201 206.1,70.1 Q210.201,66 216,66 Q221.799,66 225.899,70.101 Q230,74.201 230,80 Z"
+                />
+                <path fill="#F5A524" d="M116,124 a26,26 0 1,0 52,0 a26,26 0 1,0 -52,0 Z" />
+            </g>
+        </svg>
+        Lexiglance
+    </div>
+    <nav></nav>
+    <blockquote></blockquote>
+    <cite></cite>
+    <img id="popup" alt="" />
+    <svg id="pointer" width="36" height="52" viewBox="0 0 18 26">
+        <path d="M1.5 1.5V19.5L5.8 15.4L8.9 22.8L12.2 21.4L9.2 14.2H15.2Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round" />
+    </svg>
+    <script type="module">
+        const LANGUAGES = {
+            ja: ['日本語', 'Natsume Sōseki, I Am a Cat, 1905'],
+            ko: ['한국어', 'Yun Dong-ju, Prologue, 1941'],
+            ru: ['Русский', 'Leo Tolstoy, Anna Karenina, 1878'],
+            uk: ['Українська', 'Taras Shevchenko, The Cherry Orchard by the House, 1847'],
+            el: ['Ελληνικά', 'C. P. Cavafy, Ithaca, 1911'],
+            de: ['Deutsch', 'Franz Kafka, The Metamorphosis, 1915'],
+            pl: ['Polski', 'Adam Mickiewicz, Pan Tadeusz, 1834']
+        };
+        const find = (name) => document.querySelector(name);
+        const words = {};
+        for (const [code, [name]] of Object.entries(LANGUAGES)) {
+            words[code] = await (await fetch(`../src/words/${code}.json`)).json();
+            find('nav').append(Object.assign(document.createElement('span'), { textContent: name, id: code }));
+        }
+
+        // The popup of each word, 1.4 seconds for one: the pointer comes, the word is marked
+        const STEP = 1400;
+        const WAY = 500;
+        const stops = ['ja-1', 'ja-2', 'ko-1', 'ru-1', 'uk-0', 'el-3', 'de-6', 'pl-3'];
+        const pictures = new Map();
+        for (const stop of stops) {
+            const image = new Image();
+            image.src = `../site/img/popup/light/${stop}.webp`;
+            await image.decode();
+            pictures.set(stop, image.src);
+        }
+
+        let shown;
+        function show(code) {
+            if (shown === code) return;
+            shown = code;
+            for (const name of find('nav').children) name.classList.toggle('on', name.id === code);
+            const text = find('blockquote');
+            text.lang = code;
+            text.replaceChildren(
+                ...words[code].map((part) => {
+                    if (part.br) return document.createElement('br');
+                    if (!part.p) return part.t;
+                    return Object.assign(document.createElement('b'), { textContent: part.t, id: part.p });
+                })
+            );
+            find('cite').textContent = LANGUAGES[code][1];
+        }
+        const spot = (stop) => {
+            const box = find(`#${stop}`).getBoundingClientRect();
+            return [box.x + box.width * 0.62, box.y + box.height * 0.55];
+        };
+        let from;
+        let at = -1;
+        window.seek = async (ms) => {
+            // The first word is there from the start, and the way back to it ends the loop
+            const time = ms + WAY;
+            const now = Math.floor(time / STEP);
+            const stop = stops[now % stops.length];
+            show(stop.slice(0, 2));
+            if (now !== at) {
+                from = at < 0 ? spot(stop) : from;
+                at = now;
+            }
+            const part = Math.min((time - now * STEP) / WAY, 1);
+            const to = spot(stop);
+            const ease = (1 - Math.cos(Math.PI * part)) / 2;
+            const here = to.map((end, i) => from[i] + (end - from[i]) * ease);
+            if (part === 1) from = to;
+            find('#pointer').style.transform = `translate(${here[0]}px, ${here[1]}px)`;
+            find(`#${stop}`).classList.toggle('on', part === 1);
+            for (const word of document.querySelectorAll('b.on')) if (word.id !== stop) word.classList.remove('on');
+            const popup = find('#popup');
+            popup.hidden = part < 1;
+            if (part === 1 && popup.dataset.name !== stop) {
+                popup.dataset.name = stop;
+                popup.src = pictures.get(stop);
+                await popup.decode();
+            }
+        };
+    </script>
+</html>

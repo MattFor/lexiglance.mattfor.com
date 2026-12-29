@@ -67,8 +67,10 @@ TEXTS = {
 }
 
 LEARNERS = "learners of Japanese, Korean, Russian, Ukrainian, Greek, German and Polish"
-SHARE_IMAGE = HOME + "/img/share.png"
-SHARE_ALT = "Lexiglance popup showing the reading and English definition of a highlighted Japanese phrase over text from I Am a Cat"
+SHARE_IMAGE = HOME + "/img/share.gif"
+SHARE_ALT = (
+	"The pointer stops on one word after another in seven languages, and the dictionary popup of each word appears"
+)
 ROBOTS_INDEX = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
 
 # file, path, crumb, title, description, title and description for a shared link
@@ -236,14 +238,21 @@ def page_meta(path, description, og_title, og_description):
 		'<meta name="google-site-verification" content="8NLHDNYJupOmxmyN_N81VAHAVTRzv3Ou4KG667oWMcI">\n'
 		'<meta property="og:type" content="website">\n'
 		'<meta property="og:site_name" content="Lexiglance">\n'
+		'<meta property="og:locale" content="en_GB">\n'
 		f'<meta property="og:title" content="{html.escape(og_title)}">\n'
 		f'<meta property="og:description" content="{html.escape(og_description)}">\n'
 		f'<meta property="og:image" content="{SHARE_IMAGE}">\n'
+		'<meta property="og:image:type" content="image/gif">\n'
 		'<meta property="og:image:width" content="1200">\n'
 		'<meta property="og:image:height" content="630">\n'
 		f'<meta property="og:image:alt" content="{html.escape(SHARE_ALT)}">\n'
 		f'<meta property="og:url" content="{url}">\n'
 		'<meta name="twitter:card" content="summary_large_image">\n'
+		f'<meta name="twitter:title" content="{html.escape(og_title)}">\n'
+		f'<meta name="twitter:description" content="{html.escape(og_description)}">\n'
+		f'<meta name="twitter:image" content="{SHARE_IMAGE}">\n'
+		f'<meta name="twitter:image:alt" content="{html.escape(SHARE_ALT)}">\n'
+		f'<link rel="alternate" type="application/json+oembed" href="{HOME}/oembed.json" title="Lexiglance">\n'
 	)
 
 

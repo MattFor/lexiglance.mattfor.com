@@ -12,6 +12,7 @@ const syncTheme = () => {
     $('theme').setAttribute('aria-label', light ? 'Dark theme' : 'Light theme');
     const scheme = document.querySelector('meta[name=color-scheme]');
     if (scheme) scheme.content = light ? 'light' : 'dark';
+    // Chat apps paint the bar beside a link in the amber of the page. The browser gets the ground.
     const color = document.querySelector('meta[name=theme-color]');
     if (color) color.content = light ? '#ffffff' : '#14171F';
 };

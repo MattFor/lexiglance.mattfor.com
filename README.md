@@ -37,6 +37,8 @@ Serve `site/` locally to view the pages in a browser:
 python3 -m http.server 8000 --bind 127.0.0.1 -d site
 ```
 
+The link preview `site/img/share.gif` is a recording of `share/index.html`.
+
 Run the site checks, Prettier and Ruff:
 
 ```sh
