@@ -99,6 +99,9 @@
         blockquote:lang(pl) {
             font-size: 37px;
         }
+        blockquote:lang(el) {
+            font-size: 33px;
+        }
         blockquote:lang(de) {
             font-size: 35px;
         }
@@ -179,7 +182,7 @@
         const pictures = new Map();
         for (const stop of stops) {
             const image = new Image();
-            image.src = `../site/img/popup/light/${stop}.webp`;
+            image.src = `../site/img/popup/dark/${stop}.webp`;
             await image.decode();
             pictures.set(stop, image.src);
         }

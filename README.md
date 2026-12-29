@@ -5,7 +5,7 @@
 
 The website of Lexiglance, a free system-wide popup dictionary for Windows, Linux and macOS.
 
-![Four views of lexiglance.mattfor.com: the dark home demo, the light German demo with sentence translation, the flashcard section and the anti-cheat page](docs/images/showcase.png)
+![Four views of lexiglance.mattfor.com in the dark theme: the pointer stops on words in seven languages and their popups appear, a recording in a film, the flashcard section, and the anti-cheat page](docs/images/showcase.gif)
 
 ## Features
 
