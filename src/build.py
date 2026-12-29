@@ -86,7 +86,7 @@ PAGES = [
 	),
 	(
 		"anti-cheat",
-		"/anti-cheat/",
+		"/anti-cheat",
 		"Anti-cheat",
 		"Lexiglance and anti-cheat systems",
 		"How Lexiglance reads games on Windows, Linux and macOS without touching their memory, files or input, and how to keep it out of a game.",
@@ -95,7 +95,7 @@ PAGES = [
 	),
 	(
 		"privacy",
-		"/privacy/",
+		"/privacy",
 		"Privacy",
 		"Privacy of Lexiglance",
 		"Every case in which Lexiglance goes online, what it sends, how to turn it off, and what stays on the computer.",
@@ -104,7 +104,7 @@ PAGES = [
 	),
 	(
 		"safety",
-		"/safety/",
+		"/safety",
 		"Safe download",
 		"Safe download of Lexiglance",
 		"Why Windows and macOS show a warning, how to open Lexiglance, and how to check a downloaded file.",

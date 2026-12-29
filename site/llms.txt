@@ -7,9 +7,9 @@ Lexiglance shows definitions, readings and word forms for the word under the poi
 ## Pages
 
 - [Home](https://lexiglance.mattfor.com/): interactive seven-language demo, screen recordings, flashcard workflow and downloads.
-- [Anti-cheat](https://lexiglance.mattfor.com/anti-cheat/): how Lexiglance reads games on Windows, Linux and macOS without touching memory, files or input.
-- [Privacy](https://lexiglance.mattfor.com/privacy/): every case in which Lexiglance goes online, what it sends and what stays on the computer.
-- [Safe download](https://lexiglance.mattfor.com/safety/): Windows and macOS first-run warnings, release attestation verification and vulnerability reporting.
+- [Anti-cheat](https://lexiglance.mattfor.com/anti-cheat): how Lexiglance reads games on Windows, Linux and macOS without touching memory, files or input.
+- [Privacy](https://lexiglance.mattfor.com/privacy): every case in which Lexiglance goes online, what it sends and what stays on the computer.
+- [Safe download](https://lexiglance.mattfor.com/safety): Windows and macOS first-run warnings, release attestation verification and vulnerability reporting.
 
 ## Downloads and packages
 

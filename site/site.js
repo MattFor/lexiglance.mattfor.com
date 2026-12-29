@@ -550,7 +550,7 @@ async function go(url, back) {
 const inside = (e) => {
     const link = e.target.closest?.('a[href]'),
         url = link && new URL(link.href);
-    return url && url.origin === location.origin && url.pathname.endsWith('/') ? url : null;
+    return url && url.origin === location.origin && !/\.[^/]+$/.test(url.pathname) ? url : null;
 };
 addEventListener(
     'pointerover',
